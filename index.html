@@ -158,6 +158,21 @@ a{color:inherit}html{scroll-padding-top:76px;scroll-behavior:smooth}
 .mc p{color:var(--mute);margin:0 0 18px;max-width:52ch}
 .mc .kick{background:var(--paper)}
 @media(max-width:700px){.mc{grid-template-columns:1fr}.mc .ph{order:2;height:300px}.mc .tx{padding:28px 0 0}}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:end;background:#2b1418;color:#fbefe6;border-radius:28px;padding:0 clamp(20px,4vw,48px);margin-bottom:24px;overflow:hidden}
+.sk .tx{padding:36px 0}
+.sk .kick{background:#ffffff1f;color:#ffd2b3}
+.sk h3{font:700 clamp(36px,5vw,54px)/1 Fredoka,"Noto Sans TC",sans-serif;margin:14px 0 8px;color:#fff7f0}
+.sk .lb{margin:0 0 16px;color:#d9bdb8;font-weight:500}
+.mem{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.mem li{padding:7px 16px;border-radius:999px;background:#ff5a67;color:#fff;font-weight:700;font-size:15px}
+.mem li:nth-child(2){background:#e3702f}.mem li:nth-child(3){background:#c9767c}.mem li:nth-child(4){background:#2f6fae}
+.sk .hl{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.75;color:#f1ded8}
+.sk .hl b{display:block;color:#ffb07a;font-size:17px;margin-bottom:4px}
+.sk .hl em{font:700 22px/1 Fredoka,sans-serif;font-style:normal;color:#ffd2b3}
+.grp{position:relative;display:flex;align-items:flex-end;justify-content:center;height:430px;margin-top:28px}
+.grp img{position:relative;width:auto;margin:0 -2.2%;filter:drop-shadow(0 16px 18px #0007);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.grp .bgw{position:absolute;inset:6% 0 auto;text-align:center;font:700 clamp(64px,9vw,120px)/.9 Fredoka,sans-serif;color:transparent;-webkit-text-stroke:2px #ffffff24}
+@media(max-width:760px){.sk{grid-template-columns:1fr}.sk .tx{padding:28px 0 0}.grp{height:300px;margin-top:8px}}
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .who{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:transform .15s}
 .who:hover{transform:translateY(-3px)}
@@ -179,6 +194,22 @@ a{color:inherit}html{scroll-padding-top:76px;scroll-behavior:smooth}
       <h3>本場主持人<br><span>咩咩</span> 藍羽柔</h3>
       <p>洋基女孩啦啦隊 #33・可莉女孩啦啦隊 #33。<br>當天由咩咩帶大家一路從舞蹈表演、隨播即跳、前奏猜歌到橙橙新單曲首發！</p>
       <a class="btn ghost" href="https://www.instagram.com/mei.mei0601/" target="_blank" rel="noopener">@mei.mei0601</a>
+    </div>
+  </div>
+  <div class="sk">
+    <div class="tx">
+      <span class="kick">Performing group</span>
+      <h3>Super Kidz</h3>
+      <p class="lb">唱跳歌手搖籃 WONDERLAND 公司旗下廠牌</p>
+      <ul class="mem"><li>蔚蔚</li><li>湯圓</li><li>宓恩</li><li>Jojo</li></ul>
+      <div class="hl"><b>14 歲・大嘻哈時代 3</b>蔚蔚以僅 14 歲的年紀，成為台灣史上最年輕站上饒舌節目《大嘻哈時代 3》的選手。在超過 3,500 人的海選中激烈競爭、脫穎而出，拿下僅 <em>60</em> 個進棚錄影名額！</div>
+    </div>
+    <div class="grp" aria-label="Super Kidz 成員照片">
+      <span class="bgw" aria-hidden="true">SUPER<br>KIDZ</span>
+      <img src="assets/sk1.webp" alt="" style="height:97%" loading="lazy">
+      <img src="assets/sk2.webp" alt="" style="height:100%" loading="lazy">
+      <img src="assets/sk3.webp" alt="" style="height:92%" loading="lazy">
+      <img src="assets/sk4.webp" alt="" style="height:83%" loading="lazy">
     </div>
   </div>
   <div class="cast" id="cast"></div>
