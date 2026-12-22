@@ -51,7 +51,7 @@ a{color:inherit}html{scroll-padding-top:76px;scroll-behavior:smooth}
 </style>
 <nav class="nav"><div class="wrap">
   <a href="#top" aria-label="MIXCIN 首頁"><img class="logo l" src="assets/mixcin-logo.png" alt="MIXCIN Dance Academy"><img class="logo d" src="assets/mixcin-logo-white.png" alt="MIXCIN Dance Academy"></a>
-  <ul><li><a href="#info">活動資訊</a></li><li><a href="#single">My Smile</a></li><li><a href="#flow">當日流程</a></li><li><a href="#signup">隨播即跳報名</a></li><li><a href="#rules">注意事項</a></li><li><a href="#lookup">查詢報名</a></li></ul>
+  <ul><li><a href="#info">活動資訊</a></li><li><a href="#single">My Smile</a></li><li><a href="#flow">當日流程</a></li><li><a href="#signup">隨播即跳報名</a></li><li><a href="#songs">歌單</a></li><li><a href="#rules">注意事項</a></li><li><a href="#lookup">查詢報名</a></li></ul>
   <a class="btn solid" href="#signup">立即報名</a>
 </div></nav>
 
@@ -336,6 +336,33 @@ a{color:inherit}html{scroll-padding-top:76px;scroll-behavior:smooth}
 </div></section>
 
 <style>
+#songs{background:var(--paper);border-block:1px solid var(--line)}
+#songs .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+#songs .top p{margin:10px 0 0;color:var(--mute)}
+#songs .top p b{color:var(--cherry);font:700 20px/1 Fredoka,sans-serif}
+.sq{position:relative;flex:0 1 340px}
+.sq input{width:100%;min-height:50px;padding:0 16px 0 44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Noto Sans TC",sans-serif}
+.sq input:focus{border-color:var(--cherry)}
+.sq svg{position:absolute;left:16px;top:50%;width:18px;height:18px;translate:0 -50%;stroke:var(--mute);fill:none;stroke-width:2.2}
+.sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.sl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.sl .no{grid-row:span 2;font:700 20px/1 Fredoka,sans-serif;color:var(--cherry);text-align:center}
+.sl .ti{font-weight:700;font-size:16px;line-height:1.35}
+.sl .ti small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.sl .ar{font-size:14px;color:var(--mute);line-height:1.4}
+.sl .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--on-cherry);background:var(--tang);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.sl mark{background:var(--peach);color:inherit;border-radius:4px}
+#sn{margin:16px 0 0;color:var(--mute)}
+@media(max-width:600px){.sl{gap:6px}.sl li{grid-template-columns:28px minmax(0,1fr);gap:0 10px;padding:8px 12px;border-radius:12px}.sl .no{font-size:16px}.sl .ti{font-size:15px}.sl .ar{font-size:13px}}
+</style>
+<section id="songs"><div class="wrap">
+  <div class="top"><div><span class="kick">Random play dance</span><h2 style="margin-top:14px">隨播即跳歌單</h2><p>共 <b>53</b> 首，播放順序以現場隨機為準，先熟悉一下吧！</p></div>
+    <label class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sq" type="search" placeholder="搜尋歌名或歌手" aria-label="搜尋歌名或歌手" autocomplete="off"></label></div>
+  <ol class="sl" id="sl"></ol>
+  <p id="sn" hidden>找不到符合的歌曲。</p>
+</div></section>
+
+<style>
 #rules{background:var(--cherry);color:var(--on-cherry)}
 #rules .kick{background:#ffffff26;color:#fff}
 #rules ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -540,8 +567,19 @@ $('lf').addEventListener('submit', async e => {
       return `<p style="margin:0 0 12px"><b style="font:700 26px/1.2 Fredoka,sans-serif;color:var(--cherry)">${esc(x.ticket)}</b><br>${esc(x.name)}｜${esc(s.title)} ${esc(s.time)}<br>請於 <b>${esc(s.checkin)}</b> 前完成報到</p>`; }).join('');
   } catch(err) { res.textContent = '連線失敗，請稍後再試。'; }
 });
+/* setlist */
+const SONGS = [["Whiplash", "위플래시", "aespa (에스파)", ""], ["SHEESH", "", "BABYMONSTER (베이비몬스터)", ""], ["SPAGHETTI", "스파게티", "LE SSERAFIM (르세라핌) & j-hope", ""], ["DDU-DU DDU-DU", "뚜두뚜두", "BLACKPINK (블랙핑크)", ""], ["Sweet Venom", "스위트 베놈", "ENHYPEN (엔하이픈)", ""], ["GGUM", "껌", "연준 (YEONJUN)", ""], ["Magnetic", "마그네틱", "ILLIT (아일릿)", ""], ["The Eve", "전야", "EXO (엑소)", ""], ["BOUNCY", "바운시", "ATEEZ (에이티즈)", ""], ["FLOWER", "꽃", "지수 (JISOO)", ""], ["FANCY", "팬시", "TWICE (트와이스)", ""], ["Super Shy", "슈퍼 샤이", "NewJeans (뉴진스)", ""], ["Back Door", "백도어", "Stray Kids (스트레이 키즈)", ""], ["HOT", "핫", "SEVENTEEN (세븐틴)", ""], ["LOVE DIVE", "러브 다이브", "IVE (아이브)", ""], ["TOMBOY", "톰보이", "i-dle (아이들)", ""], ["Bad Boy", "배드 보이", "Red Velvet (레드벨벳)", ""], ["MIC Drop", "마이크 드롭", "BTS (방탄소년단)", ""], ["DRIP", "드립", "BABYMONSTER (베이비몬스터)", ""], ["The Chase", "더 체이스", "Hearts2Hearts (하츠투하츠)", ""], ["Lucifer", "루시퍼", "SHINee (샤이니)", ""], ["LIKEY", "라이키", "TWICE (트와이스)", ""], ["BAAM", "뿜뿜", "MOMOLAND (모모랜드)", ""], ["WANNABE", "워너비", "ITZY (있지)", ""], ["God of Music", "음악의 신", "SEVENTEEN (세븐틴)", ""], ["FOCUS", "포커스", "Hearts2Hearts (하츠투하츠)", ""], ["It's Me", "잇츠 미", "ILLIT (아일릿)", ""], ["Moonwalkin'", "문워킨", "LNGSHOT (롱샷)", ""], ["CELEBRATION", "셀러브레이션", "LE SSERAFIM (르세라핌)", ""], ["PINKY UP", "핑키 업", "KATSEYE (캣츠아이)", ""], ["RUDE!", "루드", "Hearts2Hearts (하츠투하츠)", ""], ["2.0", "", "BTS (방탄소년단)", ""], ["REDRED", "레드레드", "CORTIS (코르티스)", ""], ["Adrenaline", "아드레날린", "ATEEZ (에이티즈)", ""], ["Knife", "나이프", "ENHYPEN (엔하이픈)", ""], ["PSYCHO", "사이코", "BABYMONSTER (베이비몬스터)", ""], ["Do It", "두 잇", "Stray Kids (스트레이 키즈)", ""], ["KAWASAKI", "", "SANTOS BRAVOS", "西文歌"], ["404 (New Era)", "", "KiiiKiii (키키)", ""], ["UNIQUE", "유니크", "P1Harmony (피원하모니)", ""], ["BANG BANG", "뱅뱅", "IVE (아이브)", ""], ["Catch Catch", "캐치 캐치", "최예나 (YENA)", ""], ["Mono", "모노", "i-dle (아이들)", ""], ["OVERDRIVE", "오버드라이브", "TWS (투어스)", ""], ["HYPNOTIZE", "", "XG (엑스지)", ""], ["TIC TIC", "", "NMIXX (엔믹스) & Pabllo Vittar", ""], ["Who is she", "", "KISS OF LIFE (키스오브라이프)", ""], ["Mmchk", "", "NEXZ (넥스지)", ""], ["CHOOM", "춤", "BABYMONSTER (베이비몬스터)", ""], ["VELOCIDADE", "", "SANTOS BRAVOS", "西文／葡文歌"], ["Ice Cream", "아이스크림", "유나 (YUNA)", ""], ["Stick With You", "", "TOMORROW X TOGETHER (투모로우바이투게더)", ""], ["HELICOPTER", "헬리콥터", "CLC (씨엘씨)", ""]];
+const hl = (s,q) => { const e = esc(s); if (!q) return e; const i = s.toLowerCase().indexOf(q); return i < 0 ? e : esc(s.slice(0,i)) + '<mark>' + esc(s.slice(i,i+q.length)) + '</mark>' + esc(s.slice(i+q.length)); };
+function drawSongs(){
+  const q = $('sq').value.trim().toLowerCase();
+  const list = SONGS.map((s,i) => [i+1, ...s]).filter(([n,en,ko,ar,tg]) => !q || [en,ko,ar,String(n)].some(x => x.toLowerCase().includes(q)));
+  $('sl').innerHTML = list.map(([n,en,ko,ar,tg]) => `<li><span class="no">${n}</span><span class="ti">${hl(en,q)}${ko?`<small>${hl(ko,q)}</small>`:''}</span><span class="ar">${hl(ar,q)}${tg?`<span class="tg">${esc(tg)}</span>`:''}</span></li>`).join('');
+  $('sn').hidden = list.length > 0;
+}
+$('sq').addEventListener('input', drawSongs); drawSongs();
+
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#name,#birth,#phone,#email,#ig,#agree,#lphone').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#name,#birth,#phone,#email,#ig,#agree,#lphone,#sq').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
