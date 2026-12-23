@@ -411,6 +411,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
   <nav><a href="https://www.instagram.com/mixcin_official/" target="_blank" rel="noopener">@mixcin_official</a><a href="https://www.instagram.com/p/DgrkmcEA7_7/" target="_blank" rel="noopener">活動貼文</a></nav>
 </div></footer>
 
+<style>
+#mu{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#mb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--cherry);color:var(--on-cherry);font:700 15px/1 "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 14px 30px -12px #7e1220}
+#mb .eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+#mb .eq i{width:3px;height:30%;background:currentColor;border-radius:2px}
+#mu.on #mb .eq i{animation:eq .9s ease-in-out infinite}#mu.on #mb .eq i:nth-child(2){animation-delay:.2s}#mu.on #mb .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+#mp{width:min(340px,calc(100vw - 32px));background:#1a0b0e;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -20px #000}
+#mp[hidden]{display:none}
+#mp .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;color:#fff7f0;font-size:14px;font-weight:700}
+#mp .hd small{font-weight:400;color:#d9bdb8;margin-left:6px}
+#mx{width:36px;height:36px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:18px;cursor:pointer}
+#mp iframe{display:block;width:100%;height:200px;border:0}
+</style>
+<div id="mu">
+  <div id="mp" hidden><div class="hd"><span>♪ 橙橙 Eva<small>Silly Billy</small></span><button id="mx" type="button" aria-label="關閉音樂播放器">×</button></div><div id="mf"></div></div>
+  <button id="mb" type="button" aria-label="播放橙橙的歌 Silly Billy"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="ml">聽橙橙的歌</span></button>
+</div>
+
 <div id="ov" hidden>
   <style>
   #ov{position:fixed;inset:0;z-index:50;background:#1a0b0ecc;display:grid;place-items:center;padding:20px}#ov[hidden]{display:none}
@@ -583,6 +602,16 @@ function drawSongs(){
   $('sn').hidden = list.length > 0;
 }
 $('sq').addEventListener('input', drawSongs); drawSongs();
+
+/* music player (YouTube embed, starts on tap) */
+const YT_ID = '4KtYaf9IHfI';
+function musicOn(){
+  $('mf').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&playsinline=1&loop=1&playlist=${YT_ID}&rel=0" title="橙橙 Eva - Silly Billy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('mp').hidden = false; $('mu').classList.add('on'); $('ml').textContent = '停止音樂';
+}
+function musicOff(){ $('mf').innerHTML = ''; $('mp').hidden = true; $('mu').classList.remove('on'); $('ml').textContent = '聽橙橙的歌'; }
+$('mb').addEventListener('click', () => $('mp').hidden ? musicOn() : musicOff());
+$('mx').addEventListener('click', musicOff);
 
 }
 </script>
