@@ -261,6 +261,9 @@ a{color:inherit}html{scroll-padding-top:76px;scroll-behavior:smooth}
 .tl li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:var(--bg);border-left:6px solid var(--c,var(--line))}
 .tl time{font:600 17px/1.2 Fredoka,sans-serif;color:var(--mute)}
 .tl b{font-weight:700;font-size:17px}
+.tl .acts{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:a}
+.tl .acts li{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500;counter-increment:a}
+.tl .acts li::before{content:counter(a,decimal-leading-zero);font:600 12px/1 Fredoka,sans-serif;color:var(--on-cherry);background:#c9767c;border-radius:999px;padding:4px 6px}
 .tl em{font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--c);color:var(--on-cherry);white-space:nowrap}
 .tl li.join{background:var(--blush)}.tl li.star{background:var(--peach)}
 .tl li.join time,.tl li.star time{color:var(--ink)}
@@ -463,19 +466,19 @@ const SESSIONS = [
 const FLOW = [
   ['12:00','發放時段號碼牌','note'],
   ['12:50–13:00','活動介紹','note'],
-  ['13:00–13:30','MIXCIN 表演 P1','dance'],
+  ['13:00–13:30','MIXCIN 表演 P1','dance',['就jump','Double Helix','FCG','VANTA']],
   ['13:30–13:40','KPOP 隨播即跳 P1','join'],
   ['13:40–13:50','播前奏猜歌挑戰 P1','fun'],
-  ['13:50–14:20','MIXCIN 表演 P2','dance'],
+  ['13:50–14:20','MIXCIN 表演 P2','dance',['Sparkly','彤彤和她的小夥伴','花好月圓','M.X VIBE']],
   ['14:20–14:30','KPOP 隨播即跳 P2','join'],
   ['14:40–14:50','粉絲有獎徵答','fun'],
   ['14:50–14:55','彤彤表演','fun'],
   ['15:00–15:10','橙橙新單曲《My Smile》發布','star'],
-  ['15:10–15:30','MIXCIN 表演 P3','dance'],
+  ['15:10–15:30','MIXCIN 表演 P3','dance',['True Beauty','Sugar Pop','M.X CORE','Jolly Mood']],
   ['15:30–15:40','CCK 大串燒隨播即跳','fun'],
   ['15:40–15:50','播前奏猜歌挑戰 P3 & 粉絲有獎徵答 P2','fun'],
   ['15:50–16:00','橙橙 KPOP 社團表演','star'],
-  ['16:00–16:20','MIXCIN 表演 P4','dance'],
+  ['16:00–16:20','MIXCIN 表演 P4｜Super Kidz','dance',['My Style','Hunter','Who’s There','超能力']],
   ['16:20–16:40','橙橙《My Smile》教學大合跳','star'],
   ['16:40–16:50','閉幕','note']
 ];
@@ -500,7 +503,7 @@ const mqText = ['NEW SINGLE《My Smile》','喪屍老爸 × MIXCIN','12.27 SUN',
 $('mq').innerHTML = mqText + mqText;
 const IG = '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="url(#igg)"/></svg>';
 $('cast').innerHTML = CAST.map(([n,h,u]) => `<a class="who" href="${u}" target="_blank" rel="noopener">${IG}<span><b>${n}</b><span>${h}</span></span></a>`).join('');
-$('tl').innerHTML = FLOW.map(([t,n,k]) => { const [c,l] = TAG[k]; return `<li class="${k}" style="--c:${c}"><time>${t}</time><b>${n}</b>${l?`<em>${l}</em>`:'<span></span>'}</li>`; }).join('');
+$('tl').innerHTML = FLOW.map(([t,n,k,acts]) => { const [c,l] = TAG[k]; return `<li class="${k}" style="--c:${c}"><time>${t}</time><div><b>${n}</b>${acts?`<ol class="acts">${acts.map(a=>`<li>${a}</li>`).join('')}</ol>`:''}</div>${l?`<em>${l}</em>`:'<span></span>'}</li>`; }).join('');
 
 /* api: real backend or local demo */
 const store = {
