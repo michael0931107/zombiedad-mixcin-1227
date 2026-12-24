@@ -415,6 +415,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
 </div></footer>
 
 <style>
+#cta{position:fixed;left:50%;bottom:16px;z-index:41;translate:-50% 0;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 10px 8px 22px;border-radius:999px;background:#1a0b0e;color:#fff7f0;text-decoration:none;box-shadow:0 18px 40px -14px #000a;max-width:calc(100vw - 32px)}
+#cta .tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+#cta .tx b{font-size:16px;white-space:nowrap}
+#cta .tx small{font-size:13px;color:#ffd2b3;white-space:nowrap}
+#cta .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 22px;border-radius:999px;background:#ff5a67;color:#fff;font-weight:900;font-size:17px;animation:ctaP 2.2s ease-in-out infinite}
+@keyframes ctaP{0%,100%{box-shadow:0 0 0 0 #ff5a6799}50%{box-shadow:0 0 0 10px #ff5a6700}}
+#cta:hover .go{background:#ff3b4b}
+#cta:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+body{padding-bottom:96px}
+@media(max-width:760px){#cta{left:12px;right:12px;translate:none;max-width:none;justify-content:space-between;padding-left:18px}#mu{bottom:88px!important}}
+.nav .btn.solid{animation:ctaP 2.2s ease-in-out infinite;font-weight:900}
+</style>
+<a id="cta" href="#signup" aria-label="前往 KPOP 隨播即跳報名"><span class="tx"><b>KPOP 隨播即跳 報名中</b><small id="ctaLeft">每場限 50 人・額滿為止</small></span><span class="go">立即報名 →</span></a>
+
+<style>
 #mu{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 #mb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--cherry);color:var(--on-cherry);font:700 15px/1 "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 14px 30px -12px #7e1220}
 #mb .eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
@@ -545,7 +560,8 @@ function drawOpts(){
       <span><span class="bar"><i style="width:${Math.min(100, n/CONFIG.CAPACITY*100)}%"></i></span><span class="left">${full?'<b>已額滿</b>':`剩餘 <b>${left}</b> / ${CONFIG.CAPACITY} 名`}</span></span></label>`;
   }).join('');
 }
-async function refresh(){ try { const r = await api.counts(); if (r.ok) counts = r.counts; } catch(e){} drawOpts(); }
+function drawCta(){ const l = SESSIONS.map(s => [s.id, Math.max(0, CONFIG.CAPACITY - (counts[s.id]||0))]); const tot = l.reduce((a,[,n]) => a+n, 0); $('ctaLeft').textContent = tot === 0 ? '兩場皆已額滿' : l.map(([id,n]) => `${id} ${n ? '剩 '+n+' 名' : '已額滿'}`).join('・'); }
+async function refresh(){ try { const r = await api.counts(); if (r.ok) counts = r.counts; } catch(e){} drawOpts(); drawCta(); }
 
 $('demo').hidden = !demo;
 drawOpts(); refresh(); setInterval(refresh, 30000);
